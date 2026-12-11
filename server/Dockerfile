@@ -13,7 +13,8 @@ WORKDIR /app
 RUN git clone https://github.com/Zeyi-Lin/HivisionIDPhotos.git . \
     && git checkout ${HIVISION_REF}
 
-RUN pip install --no-cache-dir -r requirements.txt -r requirements-app.txt pillow
+# gradio<6: в Gradio 6 убран параметр show_api, который использует app.py
+RUN pip install --no-cache-dir -r requirements.txt -r requirements-app.txt pillow "gradio>=5,<6"
 
 # Только модели с разрешённым коммерческим использованием.
 # RMBG-1.4 (BRIA) намеренно НЕ скачивается: лицензия некоммерческая.
