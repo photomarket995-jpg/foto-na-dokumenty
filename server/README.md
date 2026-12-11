@@ -9,10 +9,10 @@
 docker compose up -d --build
 ```
 
-- Веб-интерфейс для проверки: http://localhost:7860
-- API: http://localhost:8080/docs (ручки `/idphoto`, `/human_matting`, `/add_background`, `/generate_layout_photos`)
+- Веб-интерфейс для проверки: http://localhost:17860
+- API: http://localhost:18080/docs (ручки `/idphoto`, `/human_matting`, `/add_background`, `/generate_layout_photos`)
 
-Порты привязаны к 127.0.0.1. Наружу отдавайте через nginx с HTTPS.
+Порты привязаны к 127.0.0.1 и намеренно нестандартные (18080 и 17860), чтобы не конфликтовать с другими сервисами на сервере. Наружу отдавайте через nginx с HTTPS.
 
 ## Требования к серверу
 

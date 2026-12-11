@@ -8,7 +8,7 @@ services:
     command: python3 -u deploy_api.py
     # Порт доступен только с самого сервера. Наружу отдавайте через nginx + HTTPS.
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:18080:8080"
     restart: unless-stopped
 
   # Веб-интерфейс для проверки качества (по желанию, можно удалить)
@@ -19,5 +19,5 @@ services:
         WITH_BIREFNET: "1"
     command: python3 -u app.py --host 0.0.0.0 --port 7860
     ports:
-      - "127.0.0.1:7860:7860"
+      - "127.0.0.1:17860:7860"
     restart: unless-stopped
